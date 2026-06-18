@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; width: 300px; margin: 0; padding: 14px; color: #111; }
+    h1 { font-size: 15px; margin: 0 0 4px; }
+    .hint { font-size: 11px; color: #666; margin: 0 0 12px; line-height: 1.4; }
+    label { display: block; font-size: 12px; margin: 8px 0 2px; }
+    input { width: 100%; box-sizing: border-box; padding: 5px 7px; font-size: 12px; border: 1px solid #ccc; border-radius: 6px; }
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+    .btns { display: flex; gap: 8px; margin-top: 12px; }
+    button { flex: 1; padding: 9px; font-size: 13px; font-weight: 600; border: 0; border-radius: 8px; cursor: pointer; }
+    #start { background: #ed4956; color: #fff; }
+    #stop { background: #efefef; color: #111; }
+    #status { margin-top: 12px; font-size: 12px; padding: 8px; background: #f6f6f6; border-radius: 8px; min-height: 18px; line-height: 1.4; }
+    .count { font-size: 20px; font-weight: 700; }
+    .warn { font-size: 10px; color: #999; margin-top: 10px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h1>IG Post Wiper</h1>
+  <p class="hint">Открой свой профиль <b>instagram.com/твой_логин</b>, затем нажми «Старт». Для надёжности переключи язык Instagram на <b>English (US)</b>.</p>
+
+  <label>Удалять по партиям (постов до паузы)</label>
+  <input id="batch" type="number" value="20" min="1" />
+
+  <div class="row">
+    <div>
+      <label>Пауза между, мин (мс)</label>
+      <input id="minDelay" type="number" value="1500" min="300" />
+    </div>
+    <div>
+      <label>Пауза между, макс (мс)</label>
+      <input id="maxDelay" type="number" value="3500" min="500" />
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Пауза после партии (сек)</label>
+      <input id="breakSec" type="number" value="90" min="0" />
+    </div>
+    <div>
+      <label>Лимит за запуск (0 = все)</label>
+      <input id="max" type="number" value="0" min="0" />
+    </div>
+  </div>
+
+  <div class="btns">
+    <button id="start">▶ Старт</button>
+    <button id="stop">■ Стоп</button>
+  </div>
+
+  <div id="status">Готов к работе.</div>
+
+  <p class="warn">⚠ Удаляет ваши посты безвозвратно (30 дней лежат в «Недавно удалённые»). Сначала скачайте данные. Медленный темп — чтобы не словить блокировку.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

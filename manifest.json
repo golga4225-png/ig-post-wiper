@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "IG Post Wiper",
+  "version": "1.0.0",
+  "description": "Массовое удаление СВОИХ публикаций Instagram через веб-версию. Работает локально на вашем залогиненном аккаунте, без пароля и сервера.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "IG Post Wiper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
